@@ -1,4 +1,4 @@
-name: Deploy
+name: Deploy Front
 
 on:
   push:
@@ -8,11 +8,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: deploy-front-${{ github.repository }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
+    if: github.repository == 'EpitechPGE3-2026/G-PRO-500-PAR-5-1-professionalwork-16'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -37,6 +38,7 @@ jobs:
           path: front/dist/front/browser
 
   deploy:
+    if: github.repository == 'EpitechPGE3-2026/G-PRO-500-PAR-5-1-professionalwork-16'
     needs: build
     runs-on: ubuntu-latest
     permissions:
