@@ -13,13 +13,13 @@ concurrency:
 
 jobs:
   ci:
-    if: github.repository == 'EpitechPGE3-2026/G-PRO-500-PAR-5-1-professionalwork-16'
+    if: github.repository == 'Timothee-Bourdeau/EPIckem'
     uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
 
   deploy:
-    if: github.repository == 'EpitechPGE3-2026/G-PRO-500-PAR-5-1-professionalwork-16'
+    if: github.repository == 'Timothee-Bourdeau/EPIckem'
     needs: ci
     runs-on: ubuntu-latest
     defaults:
