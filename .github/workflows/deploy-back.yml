@@ -40,7 +40,12 @@ jobs:
       - run: npx prisma migrate deploy
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
-
+      - run: |
+          echo "Deploy hook length: ${#RENDER_DEPLOY_HOOK_URL}"
+          echo "SHA length: ${#GITHUB_SHA}"
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          GITHUB_SHA: ${{ github.sha }}
       - run: curl --fail-with-body --silent --show-error --get \
             --data-urlencode "ref=${GITHUB_SHA}" \
             "$RENDER_DEPLOY_HOOK_URL"
