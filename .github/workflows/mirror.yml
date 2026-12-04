@@ -5,7 +5,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: mirror
+  group: mirror-${{ github.repository }}-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
