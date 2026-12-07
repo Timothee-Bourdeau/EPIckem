@@ -41,7 +41,8 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
 
-      - run: curl --fail-with-body --silent --show-error --get \
+      - run: |
+          curl --fail-with-body --silent --show-error --get \
             --data-urlencode "ref=${GITHUB_SHA}" \
             "$RENDER_DEPLOY_HOOK_URL"
         env:
