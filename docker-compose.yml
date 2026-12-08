@@ -16,7 +16,6 @@ services:
       timeout: 5s
       retries: 10
 
-  # Applique les migrations Prisma une fois la base prête, puis s'arrête.
   migrate:
     build:
       context: ./back
