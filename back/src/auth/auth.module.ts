@@ -8,7 +8,7 @@ import { UsersModule } from '../users/users.module.js';
   imports: [
     UsersModule,
     JwtModule.register({
-      secret: process.env['JWT_SECRET'] ?? 'epickem-dev-secret',
+      secret: process.env['JWT_SECRET'],
       signOptions: { expiresIn: '7d' },
     }),
   ],
