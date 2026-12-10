@@ -10,7 +10,7 @@ import { UsersModule } from './users/users.module.js';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      load: [() => ({ JWT_SECRET: process.env['JWT_SECRET']})],
+      load: [() => ({ JWT_SECRET: process.env['JWT_SECRET'] ?? 'epickem-dev-secret' })],
     }),
     AuthModule,
     PrismaModule,
