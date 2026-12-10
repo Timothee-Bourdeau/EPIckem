@@ -4,12 +4,16 @@
   <a class="brand" routerLink="/" aria-label="Epickem, accueil">Epickem</a>
   <nav aria-label="Navigation principale">
     <ul>
-      <li><a routerLink="/tournois">Tournois</a></li>
-      <li><a routerLink="/pronostics">Mes pronostics</a></li>
-      <li><a routerLink="/classements">Classements</a></li>
-      <li><a routerLink="/" fragment="fonctionnement">Comment ça marche</a></li>
-      <li><a class="btn btn-secondary" routerLink="/connexion">Connexion</a></li>
-      <li><a class="btn btn-primary" routerLink="/inscription">Inscription</a></li>
+        <li><a routerLink="/tournois">Tournois</a></li>
+      @if (auth.isLoggedIn()) {
+        <li><a routerLink="/pronostics">Mes pronostics</a></li>
+        <li><a routerLink="/classements">Classements</a></li>
+        <li><button class="btn btn-secondary" type="button" (click)="auth.logout()">Déconnexion</button></li>
+      } @else {
+        <li><a routerLink="/" fragment="fonctionnement">Comment ça marche</a></li>
+        <li><a class="btn btn-secondary" routerLink="/login">Connexion</a></li>
+        <li><a class="btn btn-primary" routerLink="/register">Inscription</a></li>
+      }
     </ul>
   </nav>
 </header>
