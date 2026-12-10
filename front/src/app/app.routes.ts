@@ -7,8 +7,8 @@ import { LEGAL_PAGES } from './pages/legal/legal-content';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Epickem' },
-  { path: 'connexion', component: Login, title: 'Connexion | Epickem' },
-  { path: 'inscription', component: Register, title: 'Inscription | Epickem' },
+  { path: 'login', component: Login, title: 'Login | Epickem' },
+  { path: 'register', component: Register, title: 'Register | Epickem' },
   ...LEGAL_PAGES.map((page) => ({
     path: page.path,
     component: Legal,
