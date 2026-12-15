@@ -16,11 +16,19 @@ export class TeamsService {
   async create(dto: CreateTeamDto, creatorId: string) {
     const tournament = await this.prisma.tournament.findUnique({
       where: { id: dto.tournamentId },
-      select: { id: true },
+      select: { id: true, mode: true, status: true },
     });
 
     if (!tournament) {
       throw new NotFoundException('Tournament not found');
+    }
+
+    if (tournament.status !== 'OPEN') {
+      throw new BadRequestException('Registrations are not open for this tournament');
+    }
+
+    if (tournament.mode !== 'TEAM') {
+      throw new BadRequestException('This tournament does not use teams');
     }
 
     const creator = await this.prisma.user.findUnique({
@@ -30,6 +38,20 @@ export class TeamsService {
 
     if (!creator) {
       throw new NotFoundException('User not found');
+    }
+
+    const existingTeam = await this.prisma.team.findFirst({
+      where: {
+        tournamentId: dto.tournamentId,
+        teamMembers: {
+          some: { userId: creatorId, acceptedAt: { not: null } },
+        },
+      },
+      select: { id: true },
+    });
+
+    if (existingTeam) {
+      throw new BadRequestException('You are already registered for this tournament');
     }
 
     const nameExists = await this.prisma.team.findFirst({
@@ -122,5 +144,25 @@ export class TeamsService {
     await this.findOne(id);
     await this.prisma.team.delete({ where: { id } });
     return { deleted: true };
+  }
+
+  async findForUserInTournament(tournamentId: string, userId: string) {
+    const team = await this.prisma.team.findFirst({
+      where: {
+        tournamentId,
+        teamMembers: {
+          some: { userId, acceptedAt: { not: null } },
+        },
+      },
+      include: {
+        teamMembers: {
+          include: { user: { select: { id: true, username: true } } },
+          orderBy: { id: 'asc' },
+        },
+        tournament: { select: { id: true, name: true, maxTeamSize: true } },
+      },
+    });
+
+    return team;
   }
 }

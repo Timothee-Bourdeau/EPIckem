@@ -8,7 +8,7 @@
     @if (auth.isLoggedIn()) {
       <button class="btn btn-primary" type="button" (click)="openForm()">Créer un tournoi</button>
     } @else {
-      <a class="btn btn-primary" routerLink="/login" [queryParams]="{ returnUrl: '/tournois' }">
+      <a class="btn btn-primary" routerLink="/login" [queryParams]="{ returnUrl: '/tournament' }">
         Connectez-vous pour créer
       </a>
     }
@@ -213,6 +213,126 @@
               }
             </dl>
             <p class="organizer">Organisé par {{ tournament.createdBy.username }}</p>
+
+            @if (teamFor(tournament.id); as team) {
+              <div class="my-team-card">
+                <div class="my-team-heading">
+                  <div>
+                    <p class="eyebrow">Ma team</p>
+                    <h4>{{ team.name }}</h4>
+                  </div>
+                  <button
+                    class="add-member-button"
+                    type="button"
+                    aria-label="Inviter un membre"
+                    title="Inviter un membre"
+                    (click)="openInvitation(team.id)"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <ul class="team-member-list">
+                  @for (member of team.teamMembers ?? []; track member.id) {
+                    <li>
+                      {{ member.user.username }}
+                      @if (member.isLeader) { <span>Leader</span> }
+                      @if (!member.acceptedAt) { <span>Invitation en attente</span> }
+                    </li>
+                  }
+                </ul>
+
+                @if (invitationSuccess(); as message) {
+                  <p class="notice success" role="status">{{ message }}</p>
+                }
+
+                @if (inviteTeamId() === team.id) {
+                  <div class="registration-panel">
+                    <label for="invite-username-{{ team.id }}">Pseudo du membre</label>
+                    <input
+                      id="invite-username-{{ team.id }}"
+                      type="text"
+                      [formControl]="inviteUsername"
+                      maxlength="100"
+                      placeholder="Ex. joueur42"
+                    />
+                    @if (inviteUsername.invalid && inviteUsername.touched) {
+                      <p class="field-error">Saisissez un pseudo valide.</p>
+                    }
+                    @if (invitationError(); as error) {
+                      <p class="field-error" role="alert">{{ error }}</p>
+                    }
+                    <div class="registration-actions">
+                      <button class="btn btn-secondary" type="button" (click)="cancelInvitation()">
+                        Annuler
+                      </button>
+                      <button
+                        class="btn btn-primary"
+                        type="button"
+                        [disabled]="inviting()"
+                        (click)="inviteMember(team)"
+                      >
+                        {{ inviting() ? 'Invitation…' : 'Inviter' }}
+                      </button>
+                    </div>
+                  </div>
+                }
+              </div>
+            } @else if (tournament.status === 'OPEN' && tournament.mode === 'TEAM') {
+              @if (registerTournamentId() === tournament.id) {
+                <div class="registration-panel">
+                  <label for="team-name-{{ tournament.id }}">Nom de votre équipe</label>
+                  <input
+                    id="team-name-{{ tournament.id }}"
+                    type="text"
+                    [formControl]="teamName"
+                    maxlength="100"
+                    placeholder="Ex. Les Titans"
+                  />
+                  @if (teamName.invalid && teamName.touched) {
+                    <p class="field-error">Saisissez un nom de 2 à 100 caractères.</p>
+                  }
+                  @if (registrationError(); as error) {
+                    <p class="field-error" role="alert">{{ error }}</p>
+                  }
+                  <div class="registration-actions">
+                    <button
+                      class="btn btn-secondary"
+                      type="button"
+                      (click)="cancelRegistration()"
+                    >
+                      Annuler
+                    </button>
+                    <button
+                      class="btn btn-primary"
+                      type="button"
+                      [disabled]="registering() === tournament.id"
+                      (click)="registerTeam(tournament)"
+                    >
+                      {{ registering() === tournament.id ? 'Inscription…' : "S'inscrire" }}
+                    </button>
+                  </div>
+                </div>
+              } @else {
+                @if (auth.isLoggedIn()) {
+                  <button
+                    class="btn btn-primary registration-button"
+                    type="button"
+                    (click)="openRegistration(tournament)"
+                  >
+                    S'inscrire
+                  </button>
+                } @else {
+                  <a
+                    class="btn btn-primary registration-button"
+                    routerLink="/login"
+                    [queryParams]="{ returnUrl: '/tournament' }"
+                  >
+                    Connectez-vous pour vous inscrire
+                  </a>
+                }
+              }
+            }
           </li>
         }
       </ul>

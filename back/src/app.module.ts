@@ -7,6 +7,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { UsersModule } from './users/users.module.js';
 import { TournamentsModule } from './tournaments/tournaments.module.js';
 import { TeamsModule } from './teams/teams.module.js';
+import { TeamMembersModule } from './team-members/team-members.module.js';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { TeamsModule } from './teams/teams.module.js';
     UsersModule,
     TournamentsModule,
     TeamsModule,
+    TeamMembersModule
   ],
   controllers: [AppController],
   providers: [AppService],

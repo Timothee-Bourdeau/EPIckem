@@ -35,7 +35,7 @@ export class Login {
     this.authService.login(this.form.getRawValue()).subscribe({
     next: ({ token }) => {
       this.authService.saveToken(token);
-      this.router.navigate(['/']);
+      this.router.navigate(['/tournament']);
     },
     error: (err) => {
       this.serverError = err.status === 401
