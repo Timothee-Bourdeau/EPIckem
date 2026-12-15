@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { UsersModule } from './users/users.module.js';
 import { TournamentsModule } from './tournaments/tournaments.module.js';
+import { TeamsModule } from './teams/teams.module.js';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { TournamentsModule } from './tournaments/tournaments.module.js';
     PrismaModule,
     UsersModule,
     TournamentsModule,
+    TeamsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
