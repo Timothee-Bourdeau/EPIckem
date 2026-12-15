@@ -20,8 +20,15 @@ export class CreateTournamentDto {
   @MaxLength(100)
   name: string;
 
+  @IsOptional()
   @IsUUID()
-  gameId: string;
+  gameId?: string;
+
+  @IsOptional()
+  @IsString()
+  @MinLength(2)
+  @MaxLength(100)
+  gameName?: string;
 
   @IsOptional()
   @IsString()
