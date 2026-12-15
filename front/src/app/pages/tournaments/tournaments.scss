@@ -1,0 +1,317 @@
+:host {
+  display: block;
+}
+
+main {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2.5rem clamp(1rem, 5vw, 4rem) 4rem;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 1.6rem;
+}
+
+.intro,
+.panel-heading,
+.listing-heading,
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.intro {
+  margin-bottom: 2rem;
+}
+
+.lead,
+.eyebrow,
+.description,
+.organizer,
+.details dt,
+.empty-state p {
+  color: var(--muted);
+}
+
+.lead {
+  margin: 0;
+}
+
+.eyebrow {
+  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.create-panel,
+.tournament-card,
+.empty-state {
+  border: 1px solid #34364f;
+  border-radius: 0.9rem;
+  background: var(--surface);
+}
+
+.create-panel {
+  margin-bottom: 3rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.panel-heading {
+  margin-bottom: 1.5rem;
+}
+
+.close-button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field label,
+.filter label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea,
+.filter select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #646783;
+  border-radius: 0.45rem;
+  background: #111224;
+  color: var(--text);
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible,
+.filter select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 2px;
+}
+
+.field-error,
+.error {
+  color: #ff9a9a;
+}
+
+.field-error {
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+}
+
+.form-actions {
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+.form-actions .btn,
+.intro .btn,
+.notice .btn {
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-actions .btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.listing {
+  margin-top: 2rem;
+}
+
+.listing-heading {
+  margin-bottom: 1.25rem;
+}
+
+.filter {
+  width: min(100%, 16rem);
+}
+
+.filter label {
+  font-size: 0.88rem;
+}
+
+.tournament-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tournament-card {
+  display: flex;
+  min-height: 18rem;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.game {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.status {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #282a40;
+  font-size: 0.8rem;
+}
+
+.status-open {
+  background: #173c34;
+  color: #9af0cf;
+}
+
+.status-in_progress {
+  background: #382f18;
+  color: #ffe09a;
+}
+
+.status-completed {
+  background: #252b44;
+  color: #bdcaff;
+}
+
+.status-cancelled {
+  background: #432424;
+  color: #ffb4b4;
+}
+
+.tournament-card h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 1.25rem;
+}
+
+.description {
+  margin-bottom: 1rem;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: auto 0 1rem;
+}
+
+.details dt {
+  font-size: 0.8rem;
+}
+
+.details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.organizer {
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid #34364f;
+  font-size: 0.88rem;
+}
+
+.empty-state,
+.notice {
+  padding: 1.25rem;
+}
+
+.empty-state h3,
+.empty-state p,
+.notice p {
+  margin-bottom: 0.5rem;
+}
+
+.notice {
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.success {
+  border: 1px solid #36745e;
+  color: #9af0cf;
+}
+
+.error {
+  border: 1px solid #8a4444;
+}
+
+@media (max-width: 40rem) {
+  .intro,
+  .listing-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .intro .btn,
+  .filter {
+    width: 100%;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-wide {
+    grid-column: auto;
+  }
+}

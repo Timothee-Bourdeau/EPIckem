@@ -13,6 +13,13 @@ import { UpdateTournamentDto } from './dto/update-tournament.dto.js';
 export class TournamentsService {
   constructor(private readonly prisma: PrismaService) {}
 
+  findGames() {
+    return this.prisma.game.findMany({
+      select: { id: true, name: true, description: true },
+      orderBy: { name: 'asc' },
+    });
+  }
+
   findAll(status?: TournamentStatus) {
     return this.prisma.tournament.findMany({
       where: status ? { status } : undefined,
@@ -40,11 +47,32 @@ export class TournamentsService {
 
   async create(dto: CreateTournamentDto, createdById: string) {
     this.validateDatesAndSizes(dto);
-    await this.assertGameExists(dto.gameId);
+    if (!dto.gameId && !dto.gameName?.trim()) {
+      throw new BadRequestException('gameId or gameName is required');
+    }
+
+    let gameId = dto.gameId;
+    if (gameId) {
+      await this.assertGameExists(gameId);
+    } else {
+      const gameName = dto.gameName!.trim();
+      const existingGame = await this.prisma.game.findFirst({
+        where: { name: { equals: gameName, mode: 'insensitive' } },
+        select: { id: true },
+      });
+      const game =
+        existingGame ??
+        (await this.prisma.game.create({
+          data: { name: gameName },
+          select: { id: true },
+        }));
+      gameId = game.id;
+    }
+
     return this.prisma.tournament.create({
       data: {
         name: dto.name,
-        gameId: dto.gameId,
+        gameId,
         description: dto.description,
         mode: dto.mode,
         status: dto.status,
@@ -125,7 +153,11 @@ export class TournamentsService {
     minTeamSize?: number;
     maxTeamSize?: number;
   }) {
-    if (input.startsAt && input.endsAt && new Date(input.startsAt) >= new Date(input.endsAt)) {
+    if (
+      input.startsAt &&
+      input.endsAt &&
+      new Date(input.startsAt) >= new Date(input.endsAt)
+    ) {
       throw new BadRequestException('startsAt must be before endsAt');
     }
     if (

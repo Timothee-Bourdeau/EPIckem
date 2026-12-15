@@ -1,4 +1,17 @@
-import { Body, Controller, Delete, Get, Param, ParseEnumPipe, ParseUUIDPipe, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseEnumPipe,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+  Query,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { TournamentStatus } from '../../generated/prisma/index.js';
 import { JwtAuthGuard } from '../auth/jwtauthguard.js';
 import { CreateTournamentDto } from './dto/create-tournament.dto.js';
@@ -15,6 +28,11 @@ export class TournamentsController {
     status?: TournamentStatus,
   ) {
     return this.tournaments.findAll(status);
+  }
+
+  @Get('games')
+  findGames() {
+    return this.tournaments.findGames();
   }
 
   @Get(':id')
