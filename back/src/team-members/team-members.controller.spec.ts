@@ -8,7 +8,19 @@ describe('TeamMembersController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [TeamMembersController],
-      providers: [TeamMembersService],
+      providers: [
+        {
+          provide: TeamMembersService,
+          useValue: {
+            create: vi.fn(),
+            accept: vi.fn(),
+            findAll: vi.fn(),
+            findOne: vi.fn(),
+            update: vi.fn(),
+            remove: vi.fn(),
+          },
+        },
+      ],
     }).compile();
 
     controller = module.get<TeamMembersController>(TeamMembersController);
