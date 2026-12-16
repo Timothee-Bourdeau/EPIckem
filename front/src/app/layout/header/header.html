@@ -1,14 +1,23 @@
-<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<!-- <a class="skip-link" href="#contenu">Aller au contenu principal</a> -->
 
 <header class="header">
-  <a class="brand" routerLink="/" aria-label="Epickem, accueil">Epickem</a>
+  @if (auth.isLoggedIn()) {
+    <a class="brand" routerLink="/tournament" aria-label="Epickem, accueil">Epickem</a>
+  } @else {
+    <a class="brand" routerLink="/" aria-label="Epickem, accueil">Epickem</a>
+  }
   <nav aria-label="Navigation principale">
     <ul>
-        <li><a routerLink="/tournois">Tournois</a></li>
+      <li><a routerLink="/tournament">Tournois</a></li>
       @if (auth.isLoggedIn()) {
         <li><a routerLink="/pronostics">Mes pronostics</a></li>
         <li><a routerLink="/classements">Classements</a></li>
-        <li><button class="btn btn-secondary" type="button" (click)="auth.logout()">Déconnexion</button></li>
+        <li><a routerLink="/invitations">Invitations</a></li>
+        <li>
+          <button class="btn btn-secondary" type="button" (click)="auth.logout()">
+            Déconnexion
+          </button>
+        </li>
       } @else {
         <li><a routerLink="/" fragment="fonctionnement">Comment ça marche</a></li>
         <li><a class="btn btn-secondary" routerLink="/login">Connexion</a></li>

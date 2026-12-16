@@ -1,0 +1,107 @@
+:host {
+  display: block;
+}
+
+main {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2.5rem clamp(1rem, 5vw, 4rem) 4rem;
+}
+
+h1,
+h2,
+p,
+dl {
+  margin-top: 0;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lead {
+  color: var(--muted);
+}
+
+.invitation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.invitation-card,
+.empty-state,
+.notice {
+  border: 1px solid #34364f;
+  border-radius: 0.9rem;
+  background: var(--surface);
+}
+
+.invitation-card,
+.empty-state,
+.notice {
+  padding: 1.25rem;
+}
+
+.invitation-card dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.invitation-card dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.invitation-card dd {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.actions .btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.success {
+  border: 1px solid #36745e;
+  color: #9af0cf;
+}
+
+.error {
+  border: 1px solid #8a4444;
+  color: #ff9a9a;
+}
+
+@media (max-width: 40rem) {
+  .intro {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .intro .btn {
+    width: 100%;
+  }
+}

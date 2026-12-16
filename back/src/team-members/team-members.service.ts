@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -20,15 +21,20 @@ export class TeamMembersService {
     });
     if (!team) throw new NotFoundException('Team not found');
 
-    const user = await this.prisma.user.findUnique({
-      where: { id: dto.userId },
-      select: { id: true },
-    });
+    const user = dto.userId
+      ? await this.prisma.user.findUnique({
+          where: { id: dto.userId },
+          select: { id: true, username: true },
+        })
+      : await this.prisma.user.findUnique({
+          where: { username: dto.username },
+          select: { id: true, username: true },
+        });
     if (!user) throw new NotFoundException('User not found');
 
     const existingMember = await this.prisma.teamMember.findUnique({
       where: {
-        teamId_userId: { teamId: dto.teamId, userId: dto.userId },
+        teamId_userId: { teamId: dto.teamId, userId: user.id },
       },
       select: { id: true, acceptedAt: true },
     });
@@ -38,7 +44,9 @@ export class TeamMembersService {
     }
 
     if (existingMember) {
-      throw new BadRequestException('An invitation is already pending for this user');
+      throw new BadRequestException(
+        'An invitation is already pending for this user',
+      );
     }
 
     if (team.tournament.maxTeamSize !== null) {
@@ -53,20 +61,26 @@ export class TeamMembersService {
 
     return this.prisma.teamMember.create({
       data: {
-        displayName: dto.displayName,
+        displayName: dto.displayName || user.username,
         teamId: dto.teamId,
-        userId: dto.userId,
-        isLeader: dto.isLeader ?? false,
+        userId: user.id,
+        isLeader: false,
         acceptedAt: null,
       },
     });
   }
 
-  async accept(id: string) {
+  async accept(id: string, userId: string) {
     const member = await this.findOne(id);
 
+    if (member.userId !== userId) {
+      throw new ForbiddenException('This invitation does not belong to you');
+    }
+
     if (member.acceptedAt) {
-      throw new BadRequestException('This invitation has already been accepted');
+      throw new BadRequestException(
+        'This invitation has already been accepted',
+      );
     }
 
     const team = await this.prisma.team.findUnique({
@@ -92,6 +106,23 @@ export class TeamMembersService {
       where: { id },
       data: { acceptedAt: new Date() },
     });
+  }
+
+  async decline(id: string, userId: string) {
+    const member = await this.findOne(id);
+
+    if (member.userId !== userId) {
+      throw new ForbiddenException('This invitation does not belong to you');
+    }
+
+    if (member.acceptedAt) {
+      throw new BadRequestException(
+        'Accepted members cannot decline an invitation',
+      );
+    }
+
+    await this.prisma.teamMember.delete({ where: { id } });
+    return { declined: true };
   }
 
   findAll() {
@@ -126,5 +157,50 @@ export class TeamMembersService {
     await this.findOne(id);
     await this.prisma.teamMember.delete({ where: { id } });
     return { deleted: true };
+  }
+
+  async findInvitations(userId: string) {
+    return this.prisma.teamMember.findMany({
+      where: {
+        userId,
+        acceptedAt: null,
+      },
+      include: {
+        team: {
+          include: {
+            tournament: true,
+          },
+        },
+      },
+    });
+  }
+
+  async refuse(id: string) {
+    const member = await this.findOne(id);
+
+    if (member.acceptedAt !== null) {
+      throw new BadRequestException(
+        'This invitation has already been accepted',
+      );
+    }
+
+    await this.prisma.teamMember.delete({ where: { id } });
+    return { deleted: true };
+  }
+
+  findPendingForUser(userId: string) {
+    return this.prisma.teamMember.findMany({
+      where: { userId, acceptedAt: null },
+      include: {
+        team: {
+          include: {
+            tournament: {
+              select: { id: true, name: true, status: true },
+            },
+          },
+        },
+      },
+      orderBy: { id: 'desc' },
+    });
   }
 }

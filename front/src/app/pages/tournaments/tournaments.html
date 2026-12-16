@@ -8,7 +8,7 @@
     @if (auth.isLoggedIn()) {
       <button class="btn btn-primary" type="button" (click)="openForm()">Créer un tournoi</button>
     } @else {
-      <a class="btn btn-primary" routerLink="/login" [queryParams]="{ returnUrl: '/tournois' }">
+      <a class="btn btn-primary" routerLink="/login" [queryParams]="{ returnUrl: '/tournament' }">
         Connectez-vous pour créer
       </a>
     }
@@ -19,122 +19,7 @@
   }
 
   @if (showForm()) {
-    <section class="create-panel" aria-labelledby="create-title">
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">À vous de jouer</p>
-          <h2 id="create-title">Créer un tournoi</h2>
-        </div>
-        <button
-          class="close-button"
-          type="button"
-          (click)="closeForm()"
-          aria-label="Fermer le formulaire"
-        >
-          Fermer
-        </button>
-      </div>
-
-      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-        <div class="form-grid">
-          <div class="field">
-            <label for="name">Nom du tournoi <span aria-hidden="true">*</span></label>
-            <input id="name" type="text" formControlName="name" maxlength="100" required />
-            @if (form.controls.name.invalid && form.controls.name.touched) {
-              <p class="field-error">Saisissez un nom de 2 à 100 caractères.</p>
-            }
-          </div>
-
-          <div class="field">
-            <label for="gameName">Jeu <span aria-hidden="true">*</span></label>
-            <input
-              id="gameName"
-              type="text"
-              formControlName="gameName"
-              list="known-games"
-              maxlength="100"
-              autocomplete="off"
-              required
-            />
-            <datalist id="known-games">
-              @for (game of games(); track game.id) {
-                <option [value]="game.name"></option>
-              }
-            </datalist>
-            @if (loadingGames()) {
-              <p class="hint">Chargement des suggestions de jeux…</p>
-            }
-            @if (form.controls.gameName.invalid && form.controls.gameName.touched) {
-              <p class="field-error">Saisissez un nom de jeu (2 à 100 caractères).</p>
-            }
-          </div>
-
-          <div class="field">
-            <label for="mode">Format</label>
-            <select id="mode" formControlName="mode">
-              <option value="TEAM">Équipe</option>
-              <option value="SOLO">Solo</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="status">Statut</label>
-            <select id="status" formControlName="status">
-              <option value="OPEN">Inscriptions ouvertes</option>
-              <option value="DRAFT">Brouillon</option>
-              <option value="IN_PROGRESS">En cours</option>
-              <option value="COMPLETED">Terminé</option>
-              <option value="CANCELLED">Annulé</option>
-            </select>
-          </div>
-
-          @if (form.controls.mode.value === 'TEAM') {
-            <div class="field">
-              <label for="minTeamSize">Taille minimale d’équipe</label>
-              <input id="minTeamSize" type="number" min="1" formControlName="minTeamSize" />
-            </div>
-            <div class="field">
-              <label for="maxTeamSize">Taille maximale d’équipe</label>
-              <input id="maxTeamSize" type="number" min="1" formControlName="maxTeamSize" />
-            </div>
-          }
-
-          <div class="field">
-            <label for="startsAt">Début</label>
-            <input id="startsAt" type="datetime-local" formControlName="startsAt" />
-          </div>
-          <div class="field">
-            <label for="endsAt">Fin</label>
-            <input id="endsAt" type="datetime-local" formControlName="endsAt" />
-          </div>
-
-          <div class="field">
-            <label for="location">Lieu</label>
-            <input id="location" type="text" formControlName="location" maxlength="255" />
-          </div>
-          <div class="field field-wide">
-            <label for="description">Description</label>
-            <textarea
-              id="description"
-              rows="3"
-              formControlName="description"
-              maxlength="1000"
-            ></textarea>
-          </div>
-        </div>
-
-        @if (formError(); as error) {
-          <p class="notice error" role="alert">{{ error }}</p>
-        }
-
-        <div class="form-actions">
-          <button class="btn btn-secondary" type="button" (click)="closeForm()">Annuler</button>
-          <button class="btn btn-primary" type="submit" [disabled]="saving() || loadingGames()">
-            {{ saving() ? 'Création…' : 'Créer le tournoi' }}
-          </button>
-        </div>
-      </form>
-    </section>
+    <app-create-tournament (created)="tournamentCreated()" (closed)="closeForm()" />
   }
 
   <section class="listing" aria-labelledby="listing-title">
@@ -179,41 +64,11 @@
     } @else {
       <ul class="tournament-grid">
         @for (tournament of filteredTournaments(); track tournament.id) {
-          <li class="tournament-card">
-            <div class="card-top">
-              <span class="game">{{ tournament.game.name }}</span>
-              <span class="status" [class]="'status status-' + tournament.status.toLowerCase()">
-                {{ statusLabel(tournament.status) }}
-              </span>
-            </div>
-            <h3>{{ tournament.name }}</h3>
-            @if (tournament.description) {
-              <p class="description">{{ tournament.description }}</p>
-            }
-            <dl class="details">
-              <div>
-                <dt>Format</dt>
-                <dd>{{ modeLabel(tournament.mode) }}</dd>
-              </div>
-              <div>
-                <dt>Début</dt>
-                <dd>{{ formatDate(tournament.startsAt) }}</dd>
-              </div>
-              @if (tournament.location) {
-                <div>
-                  <dt>Lieu</dt>
-                  <dd>{{ tournament.location }}</dd>
-                </div>
-              }
-              @if (tournament._count) {
-                <div>
-                  <dt>Équipes inscrites</dt>
-                  <dd>{{ tournament._count.teams }}</dd>
-                </div>
-              }
-            </dl>
-            <p class="organizer">Organisé par {{ tournament.createdBy.username }}</p>
-          </li>
+          <app-tournament-card
+            [tournament]="tournament"
+            [team]="teamFor(tournament.id)"
+            (changed)="teamChanged()"
+          />
         }
       </ul>
     }

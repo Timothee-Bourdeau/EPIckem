@@ -8,19 +8,28 @@ import { CreateTeamDto } from './dto/create-team.dto.js';
 import { UpdateTeamDto } from './dto/update-team.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
-
 @Injectable()
 export class TeamsService {
   constructor(private readonly prisma: PrismaService) {}
-  
+
   async create(dto: CreateTeamDto, creatorId: string) {
     const tournament = await this.prisma.tournament.findUnique({
       where: { id: dto.tournamentId },
-      select: { id: true },
+      select: { id: true, mode: true, status: true },
     });
 
     if (!tournament) {
       throw new NotFoundException('Tournament not found');
+    }
+
+    if (tournament.status !== 'OPEN') {
+      throw new BadRequestException(
+        'Registrations are not open for this tournament',
+      );
+    }
+
+    if (tournament.mode !== 'TEAM') {
+      throw new BadRequestException('This tournament does not use teams');
     }
 
     const creator = await this.prisma.user.findUnique({
@@ -32,13 +41,31 @@ export class TeamsService {
       throw new NotFoundException('User not found');
     }
 
+    const existingTeam = await this.prisma.team.findFirst({
+      where: {
+        tournamentId: dto.tournamentId,
+        teamMembers: {
+          some: { userId: creatorId, acceptedAt: { not: null } },
+        },
+      },
+      select: { id: true },
+    });
+
+    if (existingTeam) {
+      throw new BadRequestException(
+        'You are already registered for this tournament',
+      );
+    }
+
     const nameExists = await this.prisma.team.findFirst({
       where: { tournamentId: dto.tournamentId, name: dto.name },
       select: { id: true },
     });
 
     if (nameExists) {
-      throw new BadRequestException('A team with this name already exists in the tournament');
+      throw new BadRequestException(
+        'A team with this name already exists in the tournament',
+      );
     }
 
     return this.prisma.team.create({
@@ -108,7 +135,9 @@ export class TeamsService {
       });
 
       if (nameExists) {
-        throw new BadRequestException('A team with this name already exists in the tournament');
+        throw new BadRequestException(
+          'A team with this name already exists in the tournament',
+        );
       }
     }
 
@@ -122,5 +151,25 @@ export class TeamsService {
     await this.findOne(id);
     await this.prisma.team.delete({ where: { id } });
     return { deleted: true };
+  }
+
+  async findForUserInTournament(tournamentId: string, userId: string) {
+    const team = await this.prisma.team.findFirst({
+      where: {
+        tournamentId,
+        teamMembers: {
+          some: { userId, acceptedAt: { not: null } },
+        },
+      },
+      include: {
+        teamMembers: {
+          include: { user: { select: { id: true, username: true } } },
+          orderBy: { id: 'asc' },
+        },
+        tournament: { select: { id: true, name: true, maxTeamSize: true } },
+      },
+    });
+
+    return team;
   }
 }

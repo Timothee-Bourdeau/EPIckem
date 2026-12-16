@@ -83,7 +83,11 @@ export class TournamentsService {
         maxTeamSize: dto.maxTeamSize,
         createdById,
       },
-      include: { game: true },
+      include: {
+        game: true,
+        createdBy: { select: { id: true, username: true } },
+        _count: { select: { teams: true, stages: true } },
+      },
     });
   }
 

@@ -1,0 +1,69 @@
+<main id="contenu" tabindex="-1">
+  <section class="intro" aria-labelledby="invitations-title">
+    <div>
+      <p class="eyebrow">Epickem · Compétition</p>
+      <h1 id="invitations-title">Mes invitations</h1>
+      <p class="lead">Acceptez ou refusez les équipes qui souhaitent vous rejoindre.</p>
+    </div>
+    <a class="btn btn-secondary" routerLink="/tournament">Voir les tournois</a>
+  </section>
+
+  @if (!auth.isLoggedIn()) {
+    <p class="notice error" role="alert">Connectez-vous pour consulter vos invitations.</p>
+  } @else {
+    @if (success(); as message) {
+      <p class="notice success" role="status">{{ message }}</p>
+    }
+
+    @if (error(); as message) {
+      <p class="notice error" role="alert">{{ message }}</p>
+    }
+
+    @if (loading()) {
+      <p class="notice" role="status">Chargement des invitations…</p>
+    } @else if (invitations().length === 0) {
+      <div class="empty-state">
+        <h2>Aucune invitation</h2>
+        <p>Vous n'avez aucune équipe en attente pour le moment.</p>
+      </div>
+    } @else {
+      <ul class="invitation-grid">
+        @for (invitation of invitations(); track invitation.id) {
+          <li class="invitation-card">
+            <p class="eyebrow">Invitation d'équipe</p>
+            <h2>{{ invitation.team.name }}</h2>
+            <dl>
+              <div>
+                <dt>Tournoi</dt>
+                <dd>{{ invitation.team.tournament.name }}</dd>
+              </div>
+              <div>
+                <dt>Statut</dt>
+                <dd>{{ invitation.team.tournament.status }}</dd>
+              </div>
+            </dl>
+
+            <div class="actions">
+              <button
+                class="btn btn-secondary"
+                type="button"
+                [disabled]="actionId() === invitation.id"
+                (click)="decline(invitation)"
+              >
+                Refuser
+              </button>
+              <button
+                class="btn btn-primary"
+                type="button"
+                [disabled]="actionId() === invitation.id"
+                (click)="accept(invitation)"
+              >
+                {{ actionId() === invitation.id ? 'Traitement…' : 'Accepter' }}
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  }
+</main>
