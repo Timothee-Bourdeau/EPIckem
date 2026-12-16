@@ -17,7 +17,12 @@ export interface Team {
   accessToken: string;
   expiresAt: string;
   teamMembers?: TeamMember[];
-  tournament?: { id: string; name: string; maxTeamSize: number | null };
+  tournament?: {
+    id: string;
+    name: string;
+    mode: 'SOLO' | 'TEAM';
+    maxTeamSize: number | null;
+  };
 }
 
 export interface Invitation {

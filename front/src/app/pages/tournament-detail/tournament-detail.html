@@ -21,11 +21,55 @@
         <p class="description">{{ tournament.description }}</p>
       }
 
+      <div class="competition-actions">
+        @if (
+          tournament.status === 'OPEN' && auth.currentUser()?.userId === tournament.createdBy.id
+        ) {
+          @if (confirmingStart()) {
+            <p class="confirm-start">Le démarrage fermera les inscriptions et créera le tableau.</p>
+            <button
+              class="btn btn-primary"
+              type="button"
+              [disabled]="starting()"
+              (click)="startTournament(tournament)"
+            >
+              {{ starting() ? 'Démarrage…' : 'Confirmer le démarrage' }}
+            </button>
+            <button class="btn btn-secondary" type="button" (click)="cancelStart()">Annuler</button>
+          } @else {
+            <button class="btn btn-primary" type="button" (click)="askStart()">
+              Démarrer le tournoi
+            </button>
+          }
+        }
+        @if (tournament.status === 'IN_PROGRESS' || tournament.status === 'COMPLETED') {
+          <a class="btn btn-primary" [routerLink]="['/tournament', tournament.id, 'bracket']">
+            Voir le tableau
+          </a>
+        }
+      </div>
+      @if (startError(); as message) {
+        <p class="notice error" role="alert">{{ message }}</p>
+      }
+
       <dl class="details">
         <div>
-          <dt>Format</dt>
-          <dd>{{ tournament.mode === 'TEAM' ? 'Équipe' : 'Solo' }}</dd>
+          <dt>Participants</dt>
+          <dd>{{ tournament.mode === 'TEAM' ? 'Équipes' : 'Joueurs' }}</dd>
         </div>
+        <div>
+          <dt>Compétition</dt>
+          <dd>Élimination directe</dd>
+        </div>
+        @if (tournament.mode === 'TEAM') {
+          <div>
+            <dt>Taille d’équipe</dt>
+            <dd>
+              {{ tournament.minTeamSize ?? 1 }} à {{ tournament.maxTeamSize ?? 'sans limite' }}
+              joueur(s)
+            </dd>
+          </div>
+        }
         <div>
           <dt>Début</dt>
           <dd>{{ tournament.startsAt ?? 'À confirmer' }}</dd>

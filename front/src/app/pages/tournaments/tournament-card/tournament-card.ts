@@ -58,6 +58,10 @@ export class TournamentCard {
     return mode === 'TEAM' ? 'Équipe' : 'Solo';
   }
 
+  participantLabel(mode: TournamentMode): string {
+    return mode === 'SOLO' ? 'Joueurs inscrits' : 'Équipes inscrites';
+  }
+
   formatDate(value: string | null): string {
     if (!value) return 'Date à confirmer';
     return new Intl.DateTimeFormat('fr-FR', {
@@ -99,7 +103,9 @@ export class TournamentCard {
       next: () => {
         this.registering.set(false);
         this.cancelRegistration();
-        this.success.set(`Votre équipe est inscrite au tournoi « ${this.tournament().name} ».`);
+        this.success.set(
+          `${this.tournament().mode === 'SOLO' ? 'Vous êtes inscrit' : 'Votre équipe est inscrite'} au tournoi « ${this.tournament().name} ».`,
+        );
         this.changed.emit();
       },
       error: (result: { status?: number; error?: { message?: string } }) => {

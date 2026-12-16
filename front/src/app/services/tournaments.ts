@@ -4,6 +4,8 @@ import { environment } from '../../environments/environment.js';
 
 export type TournamentMode = 'SOLO' | 'TEAM';
 export type TournamentStatus = 'DRAFT' | 'OPEN' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
+export type StageMode = 'KNOCKOUT' | 'GROUP';
+export type CompetitionFormat = 'SINGLE_ELIMINATION';
 
 export interface Game {
   id: string;
@@ -16,6 +18,7 @@ export interface Tournament {
   name: string;
   description: string | null;
   mode: TournamentMode;
+  competitionFormat: CompetitionFormat;
   status: TournamentStatus;
   location: string | null;
   startsAt: string | null;
@@ -27,11 +30,35 @@ export interface Tournament {
   _count?: { teams: number; stages: number };
 }
 
+export interface Stage {
+  id: string;
+  tournamentId: string;
+  name: string;
+  position: number;
+  mode: StageMode;
+  _count?: { matches: number; groups: number };
+  matches: Match[];
+}
+
+export interface Match {
+  id: string;
+  roundNumber: number;
+  position: number;
+  team1Id: string | null;
+  team2Id: string | null;
+  winnerTeamId: string | null;
+  status: 'SCHEDULED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
+  team1: { id: string; name: string } | null;
+  team2: { id: string; name: string } | null;
+  winnerTeam: { id: string; name: string } | null;
+}
+
 export interface CreateTournament {
   name: string;
   gameName: string;
   description?: string;
   mode: TournamentMode;
+  competitionFormat: CompetitionFormat;
   status: TournamentStatus;
   location?: string;
   startsAt?: string;
@@ -61,5 +88,25 @@ export class TournamentsService {
 
   getOne(id: string) {
     return this.http.get<Tournament>(`${this.baseUrl}/${id}`);
+  }
+
+  start(id: string, token: string) {
+    return this.http.post<Tournament>(
+      `${this.baseUrl}/${id}/start`,
+      {},
+      { headers: new HttpHeaders({ Authorization: `Bearer ${token}` }) },
+    );
+  }
+
+  getStages(tournamentId: string) {
+    return this.http.get<Stage[]>(`${environment.apiBaseUrl}/stages`, {
+      params: { tournamentId },
+    });
+  }
+
+  getMatches(stageId: string) {
+    return this.http.get<Match[]>(`${environment.apiBaseUrl}/matches`, {
+      params: { stageId },
+    });
   }
 }

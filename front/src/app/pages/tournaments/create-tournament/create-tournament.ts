@@ -3,10 +3,10 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { AuthService } from '../../../services/auth';
 import {
   CreateTournament,
+  CompetitionFormat,
   Game,
   Tournament,
   TournamentMode,
-  TournamentStatus,
   TournamentsService,
 } from '../../../services/tournaments';
 
@@ -34,7 +34,7 @@ export class CreateTournamentForm implements OnInit {
     gameName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
     description: ['', Validators.maxLength(1000)],
     mode: ['TEAM' as TournamentMode, Validators.required],
-    status: ['OPEN' as TournamentStatus, Validators.required],
+    competitionFormat: ['SINGLE_ELIMINATION' as CompetitionFormat, Validators.required],
     location: ['', Validators.maxLength(255)],
     startsAt: [''],
     endsAt: [''],
@@ -79,12 +79,13 @@ export class CreateTournamentForm implements OnInit {
       gameName: value.gameName.trim(),
       description: value.description.trim() || undefined,
       mode: value.mode,
-      status: value.status,
+      competitionFormat: value.competitionFormat,
+      status: 'OPEN',
       location: value.location.trim() || undefined,
       startsAt: value.startsAt ? new Date(value.startsAt).toISOString() : undefined,
       endsAt: value.endsAt ? new Date(value.endsAt).toISOString() : undefined,
-      minTeamSize: value.mode === 'TEAM' ? value.minTeamSize : undefined,
-      maxTeamSize: value.mode === 'TEAM' ? value.maxTeamSize : undefined,
+      minTeamSize: value.mode === 'TEAM' ? value.minTeamSize : 1,
+      maxTeamSize: value.mode === 'TEAM' ? value.maxTeamSize : 1,
     };
 
     this.saving.set(true);

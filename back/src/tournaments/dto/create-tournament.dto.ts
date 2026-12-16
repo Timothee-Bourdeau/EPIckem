@@ -10,6 +10,7 @@ import {
   MinLength,
 } from 'class-validator';
 import {
+  CompetitionFormat,
   TournamentMode,
   TournamentStatus,
 } from '../../../generated/prisma/index.js';
@@ -38,6 +39,10 @@ export class CreateTournamentDto {
   @IsOptional()
   @IsEnum(TournamentMode)
   mode?: TournamentMode;
+
+  @IsOptional()
+  @IsEnum(CompetitionFormat)
+  competitionFormat?: CompetitionFormat;
 
   @IsOptional()
   @IsEnum(TournamentStatus)

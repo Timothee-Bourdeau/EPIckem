@@ -33,7 +33,14 @@ export class StageService {
       },
       include: {
         tournament: { select: { id: true, name: true } },
-        matches: true,
+        matches: {
+          include: {
+            team1: { select: { id: true, name: true } },
+            team2: { select: { id: true, name: true } },
+            winnerTeam: { select: { id: true, name: true } },
+          },
+          orderBy: [{ roundNumber: 'asc' }, { position: 'asc' }],
+        },
         groups: true,
       },
     });
@@ -44,7 +51,14 @@ export class StageService {
       where: tournamentId ? { tournamentId } : undefined,
       include: {
         tournament: { select: { id: true, name: true } },
-        matches: true,
+        matches: {
+          include: {
+            team1: { select: { id: true, name: true } },
+            team2: { select: { id: true, name: true } },
+            winnerTeam: { select: { id: true, name: true } },
+          },
+          orderBy: [{ roundNumber: 'asc' }, { position: 'asc' }],
+        },
         groups: true,
         _count: { select: { matches: true, groups: true } },
       },
@@ -88,7 +102,9 @@ export class StageService {
       dependencies &&
       (dependencies._count.matches > 0 || dependencies._count.groups > 0)
     ) {
-      throw new BadRequestException('Cannot delete a stage with matches or groups');
+      throw new BadRequestException(
+        'Cannot delete a stage with matches or groups',
+      );
     }
 
     await this.prisma.stage.delete({ where: { id } });
