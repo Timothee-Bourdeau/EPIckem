@@ -70,7 +70,7 @@ export class Register {
     this.authService.register({ username, email, password }).subscribe({
       next: ({ token }) => {
         this.authService.saveToken(token);
-        this.router.navigate(['/']);
+        this.router.navigate(['/tournament']);
       },
       error: (err) => {
         if (err.status === 409) {

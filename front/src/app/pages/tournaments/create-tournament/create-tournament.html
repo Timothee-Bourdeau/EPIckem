@@ -1,0 +1,98 @@
+<section class="create-panel" aria-labelledby="create-title">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">À vous de jouer</p>
+      <h2 id="create-title">Créer un tournoi</h2>
+    </div>
+    <button class="close-button" type="button" (click)="close()" aria-label="Fermer le formulaire">
+      Fermer
+    </button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-grid">
+      <div class="field">
+        <label for="name">Nom du tournoi <span aria-hidden="true">*</span></label>
+        <input id="name" type="text" formControlName="name" maxlength="100" required />
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <p class="field-error">Saisissez un nom de 2 à 100 caractères.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="gameName">Jeu <span aria-hidden="true">*</span></label>
+        <input id="gameName" type="text" formControlName="gameName" list="known-games" maxlength="100" autocomplete="off" required />
+        <datalist id="known-games">
+          @for (game of games(); track game.id) {
+            <option [value]="game.name"></option>
+          }
+        </datalist>
+        @if (loadingGames()) {
+          <p class="hint">Chargement des suggestions de jeux…</p>
+        }
+        @if (form.controls.gameName.invalid && form.controls.gameName.touched) {
+          <p class="field-error">Saisissez un nom de jeu (2 à 100 caractères).</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="mode">Format</label>
+        <select id="mode" formControlName="mode">
+          <option value="TEAM">Équipe</option>
+          <option value="SOLO">Solo</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="status">Statut</label>
+        <select id="status" formControlName="status">
+          <option value="OPEN">Inscriptions ouvertes</option>
+          <option value="DRAFT">Brouillon</option>
+          <option value="IN_PROGRESS">En cours</option>
+          <option value="COMPLETED">Terminé</option>
+          <option value="CANCELLED">Annulé</option>
+        </select>
+      </div>
+
+      @if (form.controls.mode.value === 'TEAM') {
+        <div class="field">
+          <label for="minTeamSize">Taille minimale d’équipe</label>
+          <input id="minTeamSize" type="number" min="1" formControlName="minTeamSize" />
+        </div>
+        <div class="field">
+          <label for="maxTeamSize">Taille maximale d’équipe</label>
+          <input id="maxTeamSize" type="number" min="1" formControlName="maxTeamSize" />
+        </div>
+      }
+
+      <div class="field">
+        <label for="startsAt">Début</label>
+        <input id="startsAt" type="datetime-local" formControlName="startsAt" />
+      </div>
+      <div class="field">
+        <label for="endsAt">Fin</label>
+        <input id="endsAt" type="datetime-local" formControlName="endsAt" />
+      </div>
+
+      <div class="field">
+        <label for="location">Lieu</label>
+        <input id="location" type="text" formControlName="location" maxlength="255" />
+      </div>
+      <div class="field field-wide">
+        <label for="description">Description</label>
+        <textarea id="description" rows="3" formControlName="description" maxlength="1000"></textarea>
+      </div>
+    </div>
+
+    @if (error(); as message) {
+      <p class="notice error" role="alert">{{ message }}</p>
+    }
+
+    <div class="form-actions">
+      <button class="btn btn-secondary" type="button" (click)="close()">Annuler</button>
+      <button class="btn btn-primary" type="submit" [disabled]="saving() || loadingGames()">
+        {{ saving() ? 'Création…' : 'Créer le tournoi' }}
+      </button>
+    </div>
+  </form>
+</section>

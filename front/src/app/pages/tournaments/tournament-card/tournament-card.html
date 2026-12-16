@@ -1,0 +1,112 @@
+<li class="tournament-card">
+  <div class="card-top">
+    <span class="game">{{ tournament().game.name }}</span>
+    <span class="status" [class]="'status status-' + tournament().status.toLowerCase()">
+      {{ statusLabel(tournament().status) }}
+    </span>
+  </div>
+
+  <h3>{{ tournament().name }}</h3>
+  @if (tournament().description) {
+    <p class="description">{{ tournament().description }}</p>
+  }
+
+  <dl class="details">
+    <div>
+      <dt>Format</dt>
+      <dd>{{ modeLabel(tournament().mode) }}</dd>
+    </div>
+    <div>
+      <dt>Début</dt>
+      <dd>{{ formatDate(tournament().startsAt) }}</dd>
+    </div>
+    @if (tournament().location) {
+      <div>
+        <dt>Lieu</dt>
+        <dd>{{ tournament().location }}</dd>
+      </div>
+    }
+    @if (tournament()._count) {
+      <div>
+        <dt>Équipes inscrites</dt>
+        <dd>{{ tournament()._count?.teams }}</dd>
+      </div>
+    }
+  </dl>
+
+  <p class="organizer">Organisé par {{ tournament().createdBy.username }}</p>
+
+  @if (success(); as message) {
+    <p class="notice success" role="status">{{ message }}</p>
+  }
+
+  @if (team(); as team) {
+    <div class="my-team-card">
+      <div class="my-team-heading">
+        <div>
+          <p class="eyebrow">Ma team</p>
+          <h4>{{ team.name }}</h4>
+        </div>
+        <button class="add-member-button" type="button" aria-label="Inviter un membre" title="Inviter un membre" (click)="openInvitation()">
+          +
+        </button>
+      </div>
+
+      <ul class="team-member-list">
+        @for (member of team.teamMembers ?? []; track member.id) {
+          <li>
+            {{ member.user.username }}
+            @if (member.isLeader) { <span>Leader</span> }
+            @if (!member.acceptedAt) { <span>Invitation en attente</span> }
+          </li>
+        }
+      </ul>
+
+      @if (invitePanelOpen()) {
+        <div class="registration-panel">
+          <label for="invite-username-{{ team.id }}">Pseudo du membre</label>
+          <input id="invite-username-{{ team.id }}" type="text" [formControl]="inviteUsername" maxlength="100" placeholder="Ex. joueur42" />
+          @if (inviteUsername.invalid && inviteUsername.touched) {
+            <p class="field-error">Saisissez un pseudo valide.</p>
+          }
+          @if (error(); as message) {
+            <p class="field-error" role="alert">{{ message }}</p>
+          }
+          <div class="registration-actions">
+            <button class="btn btn-secondary" type="button" (click)="cancelInvitation()">Annuler</button>
+            <button class="btn btn-primary" type="button" [disabled]="inviting()" (click)="inviteMember(team)">
+              {{ inviting() ? 'Invitation…' : 'Inviter' }}
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  } @else if (tournament().status === 'OPEN' && tournament().mode === 'TEAM') {
+    @if (registerPanelOpen()) {
+      <div class="registration-panel">
+        <label for="team-name-{{ tournament().id }}">Nom de votre équipe</label>
+        <input id="team-name-{{ tournament().id }}" type="text" [formControl]="teamName" maxlength="100" placeholder="Ex. Les Titans" />
+        @if (teamName.invalid && teamName.touched) {
+          <p class="field-error">Saisissez un nom de 2 à 100 caractères.</p>
+        }
+        @if (error(); as message) {
+          <p class="field-error" role="alert">{{ message }}</p>
+        }
+        <div class="registration-actions">
+          <button class="btn btn-secondary" type="button" (click)="cancelRegistration()">Annuler</button>
+          <button class="btn btn-primary" type="button" [disabled]="registering()" (click)="registerTeam()">
+            {{ registering() ? 'Inscription…' : "S'inscrire" }}
+          </button>
+        </div>
+      </div>
+    } @else if (isLoggedIn()) {
+      <button class="btn btn-primary registration-button" type="button" (click)="openRegistration()">
+        S'inscrire
+      </button>
+    } @else {
+      <a class="btn btn-primary registration-button" routerLink="/login" [queryParams]="{ returnUrl: '/tournament' }">
+        Connectez-vous pour vous inscrire
+      </a>
+    }
+  }
+</li>
