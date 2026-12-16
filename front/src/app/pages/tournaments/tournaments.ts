@@ -64,7 +64,7 @@ export class Tournaments implements OnInit {
     return labels[status];
   }
 
-  tournamentCreated(_tournament: Tournament): void {
+  tournamentCreated(): void {
     this.statusFilter.set('ALL');
     this.closeForm();
     this.successMessage.set('Le tournoi a bien été créé.');

@@ -19,7 +19,7 @@
   }
 
   @if (showForm()) {
-    <app-create-tournament (created)="tournamentCreated($event)" (closed)="closeForm()" />
+    <app-create-tournament (created)="tournamentCreated()" (closed)="closeForm()" />
   }
 
   <section class="listing" aria-labelledby="listing-title">
