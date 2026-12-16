@@ -20,7 +20,7 @@ export class AuthController {
 
   @UseGuards(JwtAuthGuard)
   @Get('me')
-  me(@Req() req: Request & { user: { userId: string; email: string } }) {
+  me(@Req() req: Request & { user: { userId: string; email: string; username: string } }) {
     return req.user;
   }
 }

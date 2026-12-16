@@ -5,20 +5,6 @@
   z-index: 5;
 }
 
-// .skip-link {
-//   position: absolute;
-//   left: 1rem;
-//   top: -4rem;
-//   padding: 0.5rem 1rem;
-//   background: #ffd166;
-//   color: #000;
-//   z-index: 10;
-
-//   &:focus {
-//     top: 1rem;
-//   }
-// }
-
 .header {
   display: flex;
   flex-wrap: wrap;
@@ -38,13 +24,6 @@
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  // Séparation entre les liens de navigation et les boutons de compte
-  li:nth-last-child(2) {
-    margin-left: 0.75rem;
-    padding-left: 1rem;
-    border-left: 1px solid var(--surface);
   }
 
   a {
@@ -81,6 +60,17 @@
       background: #a094ff;
       border-color: #a094ff;
     }
+  }
+
+  .username {
+    margin-left: 0.75rem;
+    padding: 0 0.9rem;
+    min-height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    border-left: 1px solid var(--surface);
+    color: var(--text);
+    font-weight: 700;
   }
 }
 
