@@ -20,6 +20,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   async validate(payload: { sub: string; email: string }) {
     const user = await this.users.findById(payload.sub);
     if (!user) throw new UnauthorizedException('Unfouned user.');
-    return { userId: user.id, email: user.email };
+    return { userId: user.id, email: user.email, username: user.username };
   }
 }

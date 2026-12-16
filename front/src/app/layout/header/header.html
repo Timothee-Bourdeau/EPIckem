@@ -1,5 +1,3 @@
-<!-- <a class="skip-link" href="#contenu">Aller au contenu principal</a> -->
-
 <header class="header">
   @if (auth.isLoggedIn()) {
     <a class="brand" routerLink="/tournament" aria-label="Epickem, accueil">Epickem</a>
@@ -13,6 +11,9 @@
         <li><a routerLink="/pronostics">Mes pronostics</a></li>
         <li><a routerLink="/classements">Classements</a></li>
         <li><a routerLink="/invitations">Invitations</a></li>
+        @if (auth.currentUser(); as user) {
+          <li class="username">{{ user.username }}</li>
+        }
         <li>
           <button class="btn btn-secondary" type="button" (click)="auth.logout()">
             Déconnexion

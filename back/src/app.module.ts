@@ -8,6 +8,7 @@ import { UsersModule } from './users/users.module.js';
 import { TournamentsModule } from './tournaments/tournaments.module.js';
 import { TeamsModule } from './teams/teams.module.js';
 import { TeamMembersModule } from './team-members/team-members.module.js';
+import { StageModule } from './stage/stage.module.js';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { TeamMembersModule } from './team-members/team-members.module.js';
     TournamentsModule,
     TeamsModule,
     TeamMembersModule,
+    StageModule,
   ],
   controllers: [AppController],
   providers: [AppService],
