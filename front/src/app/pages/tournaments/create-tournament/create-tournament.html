@@ -52,23 +52,19 @@
       </div>
 
       <div class="field">
-        <label for="status">Statut</label>
-        <select id="status" formControlName="status">
-          <option value="OPEN">Inscriptions ouvertes</option>
-          <option value="DRAFT">Brouillon</option>
-          <option value="IN_PROGRESS">En cours</option>
-          <option value="COMPLETED">Terminé</option>
-          <option value="CANCELLED">Annulé</option>
+        <label for="competitionFormat">Format de compétition</label>
+        <select id="competitionFormat" formControlName="competitionFormat">
+          <option value="SINGLE_ELIMINATION">Élimination directe</option>
         </select>
       </div>
 
       @if (form.controls.mode.value === 'TEAM') {
         <div class="field">
-          <label for="minTeamSize">Taille minimale d’équipe</label>
+          <label for="minTeamSize">Joueurs minimum par équipe</label>
           <input id="minTeamSize" type="number" min="1" formControlName="minTeamSize" />
         </div>
         <div class="field">
-          <label for="maxTeamSize">Taille maximale d’équipe</label>
+          <label for="maxTeamSize">Joueurs maximum par équipe</label>
           <input id="maxTeamSize" type="number" min="1" formControlName="maxTeamSize" />
         </div>
       }

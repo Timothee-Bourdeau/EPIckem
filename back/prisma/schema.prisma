@@ -37,6 +37,10 @@ enum TournamentMode {
   TEAM
 }
 
+enum CompetitionFormat {
+  SINGLE_ELIMINATION
+}
+
 enum TournamentStatus {
   DRAFT
   OPEN
@@ -46,16 +50,17 @@ enum TournamentStatus {
 }
 
 model Tournament {
-  id          String           @id @default(uuid()) @db.Uuid
-  name        String
-  description String?
-  gameId      String           @db.Uuid
-  game        Game             @relation(fields: [gameId], references: [id])
-  mode        TournamentMode   @default(TEAM)
-  status      TournamentStatus @default(DRAFT)
-  location    String?
-  teams       Team[]
-  stages      Stage[]
+  id                String            @id @default(uuid()) @db.Uuid
+  name              String
+  description       String?
+  gameId            String            @db.Uuid
+  game              Game              @relation(fields: [gameId], references: [id])
+  mode              TournamentMode    @default(TEAM)
+  competitionFormat CompetitionFormat @default(SINGLE_ELIMINATION)
+  status            TournamentStatus  @default(DRAFT)
+  location          String?
+  teams             Team[]
+  stages            Stage[]
 
   startsAt DateTime?
   endsAt   DateTime?

@@ -33,7 +33,7 @@
       }
       @if (tournament()._count) {
         <div>
-          <dt>Équipes inscrites</dt>
+          <dt>{{ participantLabel(tournament().mode) }}</dt>
           <dd>{{ tournament()._count?.teams }}</dd>
         </div>
       }
@@ -53,15 +53,22 @@
           <p class="eyebrow">Ma team</p>
           <h4>{{ team.name }}</h4>
         </div>
-        <button
-          class="add-member-button"
-          type="button"
-          aria-label="Inviter un membre"
-          title="Inviter un membre"
-          (click)="openInvitation()"
-        >
-          +
-        </button>
+        @if (
+          team.tournament?.mode !== 'SOLO' &&
+          (team.tournament?.maxTeamSize === null ||
+            (team.tournament?.maxTeamSize !== undefined &&
+              (team.teamMembers?.length ?? 0) < team.tournament.maxTeamSize))
+        ) {
+          <button
+            class="add-member-button"
+            type="button"
+            aria-label="Inviter un membre"
+            title="Inviter un membre"
+            (click)="openInvitation()"
+          >
+            +
+          </button>
+        }
       </div>
 
       <ul class="team-member-list">
@@ -110,19 +117,27 @@
         </div>
       }
     </div>
-  } @else if (tournament().status === 'OPEN' && tournament().mode === 'TEAM') {
+  } @else if (tournament().status === 'OPEN') {
     @if (registerPanelOpen()) {
       <div class="registration-panel">
-        <label for="team-name-{{ tournament().id }}">Nom de votre équipe</label>
+        <label for="team-name-{{ tournament().id }}">
+          {{ tournament().mode === 'SOLO' ? 'Votre nom de joueur' : 'Nom de votre équipe' }}
+        </label>
         <input
           id="team-name-{{ tournament().id }}"
           type="text"
           [formControl]="teamName"
           maxlength="100"
-          placeholder="Ex. Les Titans"
+          [placeholder]="tournament().mode === 'SOLO' ? 'Ex. joueur42' : 'Ex. Les Titans'"
         />
         @if (teamName.invalid && teamName.touched) {
-          <p class="field-error">Saisissez un nom de 2 à 100 caractères.</p>
+          <p class="field-error">
+            {{
+              tournament().mode === 'SOLO'
+                ? 'Saisissez un nom de 2 à 100 caractères.'
+                : 'Saisissez un nom d’équipe de 2 à 100 caractères.'
+            }}
+          </p>
         }
         @if (error(); as message) {
           <p class="field-error" role="alert">{{ message }}</p>

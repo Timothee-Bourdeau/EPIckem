@@ -13,79 +13,87 @@ export class TeamsService {
   constructor(private readonly prisma: PrismaService) {}
 
   async create(dto: CreateTeamDto, creatorId: string) {
-    const tournament = await this.prisma.tournament.findUnique({
-      where: { id: dto.tournamentId },
-      select: { id: true, mode: true, status: true },
-    });
+    return this.prisma.$transaction(async (tx) => {
+      const tournament = await tx.tournament.findUnique({
+        where: { id: dto.tournamentId },
+        select: { id: true, status: true },
+      });
 
-    if (!tournament) {
-      throw new NotFoundException('Tournament not found');
-    }
+      if (!tournament) {
+        throw new NotFoundException('Tournament not found');
+      }
 
-    if (tournament.status !== 'OPEN') {
-      throw new BadRequestException(
-        'Registrations are not open for this tournament',
-      );
-    }
+      if (tournament.status !== 'OPEN') {
+        throw new BadRequestException(
+          'Registrations are not open for this tournament',
+        );
+      }
 
-    if (tournament.mode !== 'TEAM') {
-      throw new BadRequestException('This tournament does not use teams');
-    }
+      const registrationLock = await tx.tournament.updateMany({
+        where: { id: dto.tournamentId, status: 'OPEN' },
+        data: { updatedAt: new Date() },
+      });
+      if (registrationLock.count !== 1) {
+        throw new BadRequestException(
+          'Registrations are not open for this tournament',
+        );
+      }
 
-    const creator = await this.prisma.user.findUnique({
-      where: { id: creatorId },
-      select: { id: true, username: true },
-    });
+      const creator = await tx.user.findUnique({
+        where: { id: creatorId },
+        select: { id: true, username: true },
+      });
 
-    if (!creator) {
-      throw new NotFoundException('User not found');
-    }
+      if (!creator) {
+        throw new NotFoundException('User not found');
+      }
 
-    const existingTeam = await this.prisma.team.findFirst({
-      where: {
-        tournamentId: dto.tournamentId,
-        teamMembers: {
-          some: { userId: creatorId, acceptedAt: { not: null } },
-        },
-      },
-      select: { id: true },
-    });
-
-    if (existingTeam) {
-      throw new BadRequestException(
-        'You are already registered for this tournament',
-      );
-    }
-
-    const nameExists = await this.prisma.team.findFirst({
-      where: { tournamentId: dto.tournamentId, name: dto.name },
-      select: { id: true },
-    });
-
-    if (nameExists) {
-      throw new BadRequestException(
-        'A team with this name already exists in the tournament',
-      );
-    }
-
-    return this.prisma.team.create({
-      data: {
-        name: dto.name,
-        tournamentId: dto.tournamentId,
-        accessToken: randomUUID(),
-        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
-        teamMembers: {
-          create: {
-            displayName: creator.username,
-            userId: creator.id,
-            isLeader: true,
-            acceptedAt: new Date(),
+      const existingTeam = await tx.team.findFirst({
+        where: {
+          tournamentId: dto.tournamentId,
+          teamMembers: {
+            some: { userId: creatorId, acceptedAt: { not: null } },
           },
         },
-      },
-      include: {
-        teamMembers: true,
-      },
+        select: { id: true },
+      });
+
+      if (existingTeam) {
+        throw new BadRequestException(
+          'You are already registered for this tournament',
+        );
+      }
+
+      const nameExists = await tx.team.findFirst({
+        where: { tournamentId: dto.tournamentId, name: dto.name },
+        select: { id: true },
+      });
+
+      if (nameExists) {
+        throw new BadRequestException(
+          'A team with this name already exists in the tournament',
+        );
+      }
+
+      return tx.team.create({
+        data: {
+          name: dto.name,
+          tournamentId: dto.tournamentId,
+          accessToken: randomUUID(),
+          expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+          teamMembers: {
+            create: {
+              displayName: creator.username,
+              userId: creator.id,
+              isLeader: true,
+              acceptedAt: new Date(),
+            },
+          },
+        },
+        include: {
+          teamMembers: true,
+        },
+      });
     });
   }
 
@@ -166,7 +174,9 @@ export class TeamsService {
           include: { user: { select: { id: true, username: true } } },
           orderBy: { id: 'asc' },
         },
-        tournament: { select: { id: true, name: true, maxTeamSize: true } },
+        tournament: {
+          select: { id: true, name: true, mode: true, maxTeamSize: true },
+        },
       },
     });
 

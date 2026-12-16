@@ -40,6 +40,15 @@ export class TournamentsController {
     return this.tournaments.findOne(id);
   }
 
+  @Post(':id/start')
+  @UseGuards(JwtAuthGuard)
+  start(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Req() req: Request & { user: { userId: string } },
+  ) {
+    return this.tournaments.start(id, req.user.userId);
+  }
+
   @Post()
   @UseGuards(JwtAuthGuard)
   create(

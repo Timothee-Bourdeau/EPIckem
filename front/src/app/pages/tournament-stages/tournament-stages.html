@@ -1,0 +1,57 @@
+<main id="contenu" tabindex="-1">
+  <a class="back-link" [routerLink]="['/tournament', tournament()?.id]">← Retour au tournoi</a>
+
+  @if (loading()) {
+    <p class="notice" role="status">Chargement du tableau…</p>
+  } @else if (error(); as message) {
+    <p class="notice error" role="alert">{{ message }}</p>
+  } @else if (tournament(); as tournament) {
+    <header class="page-heading">
+      <div>
+        <p class="eyebrow">{{ tournament.game.name }} · Élimination directe</p>
+        <h1>{{ tournament.name }}</h1>
+        <p class="lead">Tableau du tournoi</p>
+      </div>
+      <span class="status">{{ tournament.status === 'COMPLETED' ? 'Terminé' : 'En cours' }}</span>
+    </header>
+
+    @if (!stage() || rounds().length === 0) {
+      <section class="empty-state">
+        <h2>Le tableau n’est pas encore disponible</h2>
+        <p>Le tableau apparaîtra ici une fois le tournoi démarré.</p>
+      </section>
+    } @else {
+      <section class="bracket" aria-label="Arbre d’élimination directe">
+        @for (round of rounds(); track round.number) {
+          <div class="round">
+            <h2>{{ round.label }}</h2>
+            <ol class="round-matches">
+              @for (match of round.matches; track match.id) {
+                <li class="match-card">
+                  @if (isBye(match)) {
+                    <span class="bye-label">Qualifié automatiquement</span>
+                  }
+                  <div class="entrant" [class.winner]="match.winnerTeamId === match.team1?.id">
+                    <span>{{ match.team1?.name ?? 'À déterminer' }}</span>
+                    @if (match.winnerTeamId === match.team1?.id && match.team1) {
+                      <span class="result-label">Qualifié</span>
+                    }
+                  </div>
+                  <div class="entrant" [class.winner]="match.winnerTeamId === match.team2?.id">
+                    <span>{{ match.team2?.name ?? 'À déterminer' }}</span>
+                    @if (match.winnerTeamId === match.team2?.id && match.team2) {
+                      <span class="result-label">Qualifié</span>
+                    }
+                  </div>
+                  @if (match.status !== 'COMPLETED' && match.team1 && match.team2) {
+                    <span class="match-status">À jouer</span>
+                  }
+                </li>
+              }
+            </ol>
+          </div>
+        }
+      </section>
+    }
+  }
+</main>
