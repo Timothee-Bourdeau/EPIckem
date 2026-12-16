@@ -43,7 +43,10 @@ export class Home {
 
   protected readonly steps: Step[] = [
     { title: 'Créez votre compte', description: 'Un compte suffit pour pronostiquer.' },
-    { title: 'Choisissez un tournoi', description: 'Parcourez les tournois ouverts aux pronostics.' },
+    {
+      title: 'Choisissez un tournoi',
+      description: 'Parcourez les tournois ouverts aux pronostics.',
+    },
     { title: 'Pronostiquez', description: 'Validez vos choix avant le début des matchs.' },
     { title: 'Grimpez au classement', description: 'Gagnez des points à chaque bon pronostic.' },
   ];

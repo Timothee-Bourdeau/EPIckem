@@ -28,7 +28,9 @@ export const LEGAL_PAGES: LegalContent[] = [
       },
       {
         heading: 'Hébergement',
-        paragraphs: [`Le site est hébergé par Timothée Bourdeau et Marc Ye. Contact : ${CONTACT_EMAIL}.`],
+        paragraphs: [
+          `Le site est hébergé par Timothée Bourdeau et Marc Ye. Contact : ${CONTACT_EMAIL}.`,
+        ],
       },
       {
         heading: 'Propriété intellectuelle',
@@ -47,7 +49,8 @@ export const LEGAL_PAGES: LegalContent[] = [
   {
     path: 'confidentialite',
     title: 'Politique de confidentialité',
-    intro: 'Cette page explique quelles données Epickem collecte, pourquoi, et combien de temps elles sont conservées.',
+    intro:
+      'Cette page explique quelles données Epickem collecte, pourquoi, et combien de temps elles sont conservées.',
     sections: [
       {
         heading: 'Responsable du traitement',
@@ -83,7 +86,9 @@ export const LEGAL_PAGES: LegalContent[] = [
       },
       {
         heading: 'Vos droits',
-        paragraphs: ['Vous disposez de droits sur vos données. Ils sont détaillés sur la page « Vos droits sur vos données (RGPD) ».'],
+        paragraphs: [
+          'Vous disposez de droits sur vos données. Ils sont détaillés sur la page « Vos droits sur vos données (RGPD) ».',
+        ],
       },
     ],
   },
@@ -101,7 +106,9 @@ export const LEGAL_PAGES: LegalContent[] = [
       },
       {
         heading: 'Ce que nous n’utilisons pas',
-        paragraphs: ['Aucun cookie publicitaire ni outil de mesure d’audience tiers n’est utilisé à ce jour.'],
+        paragraphs: [
+          'Aucun cookie publicitaire ni outil de mesure d’audience tiers n’est utilisé à ce jour.',
+        ],
       },
       {
         heading: 'Les contrôler',
@@ -114,7 +121,8 @@ export const LEGAL_PAGES: LegalContent[] = [
   {
     path: 'droits-donnees',
     title: 'Vos droits sur vos données (RGPD)',
-    intro: 'Conformément au RGPD, vous gardez la maîtrise des données personnelles que vous nous confiez.',
+    intro:
+      'Conformément au RGPD, vous gardez la maîtrise des données personnelles que vous nous confiez.',
     sections: [
       {
         heading: 'Vos droits',

@@ -44,7 +44,9 @@ export class TeamMembersService {
     }
 
     if (existingMember) {
-      throw new BadRequestException('An invitation is already pending for this user');
+      throw new BadRequestException(
+        'An invitation is already pending for this user',
+      );
     }
 
     if (team.tournament.maxTeamSize !== null) {
@@ -76,7 +78,9 @@ export class TeamMembersService {
     }
 
     if (member.acceptedAt) {
-      throw new BadRequestException('This invitation has already been accepted');
+      throw new BadRequestException(
+        'This invitation has already been accepted',
+      );
     }
 
     const team = await this.prisma.team.findUnique({
@@ -112,7 +116,9 @@ export class TeamMembersService {
     }
 
     if (member.acceptedAt) {
-      throw new BadRequestException('Accepted members cannot decline an invitation');
+      throw new BadRequestException(
+        'Accepted members cannot decline an invitation',
+      );
     }
 
     await this.prisma.teamMember.delete({ where: { id } });
@@ -173,7 +179,9 @@ export class TeamMembersService {
     const member = await this.findOne(id);
 
     if (member.acceptedAt !== null) {
-      throw new BadRequestException('This invitation has already been accepted');
+      throw new BadRequestException(
+        'This invitation has already been accepted',
+      );
     }
 
     await this.prisma.teamMember.delete({ where: { id } });

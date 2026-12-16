@@ -1,32 +1,192 @@
-.tournament-card { display: flex; min-height: 18rem; flex-direction: column; padding: 1.25rem; border: 1px solid #34364f; border-radius: 0.9rem; background: var(--surface); }
-.card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.game { color: var(--accent); font-weight: 700; }
-.status { padding: 0.2rem 0.6rem; border-radius: 999px; background: #282a40; font-size: 0.8rem; }
-.status-open { background: #173c34; color: #9af0cf; }
-.status-in_progress { background: #382f18; color: #ffe09a; }
-.status-completed { background: #252b44; color: #bdcaff; }
-.status-cancelled { background: #432424; color: #ffb4b4; }
-h3 { margin: 1rem 0 0.4rem; font-size: 1.25rem; }
-.description, .organizer { color: var(--muted); }
-.description { margin-bottom: 1rem; }
-.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: auto 0 1rem; }
-.details dt { color: var(--muted); font-size: 0.8rem; }
-.details dd { margin: 0; overflow-wrap: anywhere; }
-.organizer { margin: 0; padding-top: 0.75rem; border-top: 1px solid #34364f; font-size: 0.88rem; }
-.registration-button { width: 100%; margin-top: 1rem; text-align: center; }
-.registration-panel { display: grid; gap: 0.6rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #34364f; }
-.registration-panel label { font-weight: 600; }
-.registration-panel input { width: 100%; min-height: 2.75rem; padding: 0.55rem 0.7rem; border: 1px solid #646783; border-radius: 0.45rem; background: #111224; color: var(--text); font: inherit; }
-.registration-actions { display: flex; justify-content: flex-end; gap: 0.75rem; }
-.field-error, .error { color: #ff9a9a; }
-.field-error { margin: 0.3rem 0 0; font-size: 0.88rem; }
-.notice { padding: 1.25rem; border-radius: 0.65rem; background: var(--surface); }
-.success { border: 1px solid #36745e; color: #9af0cf; }
-.my-team-card { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #34364f; }
-.my-team-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.my-team-heading h4 { margin: 0; font-size: 1.1rem; }
-.eyebrow { color: var(--muted); margin-bottom: 0.3rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.add-member-button { width: 2.5rem; height: 2.5rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-text); font-size: 1.5rem; line-height: 1; cursor: pointer; }
-.team-member-list { display: grid; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
-.team-member-list li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.45rem 0.6rem; border-radius: 0.45rem; background: #111224; }
-.team-member-list span { color: var(--muted); font-size: 0.75rem; }
+.tournament-card {
+  display: flex;
+  min-height: 18rem;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid #34364f;
+  border-radius: 0.9rem;
+  background: var(--surface);
+}
+.card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.game {
+  color: var(--accent);
+  font-weight: 700;
+}
+.status {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #282a40;
+  font-size: 0.8rem;
+}
+.status-open {
+  background: #173c34;
+  color: #9af0cf;
+}
+.status-in_progress {
+  background: #382f18;
+  color: #ffe09a;
+}
+.status-completed {
+  background: #252b44;
+  color: #bdcaff;
+}
+.status-cancelled {
+  background: #432424;
+  color: #ffb4b4;
+}
+h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 1.25rem;
+}
+.description,
+.organizer {
+  color: var(--muted);
+}
+.description {
+  margin-bottom: 1rem;
+}
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: auto 0 1rem;
+}
+.details dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.organizer {
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid #34364f;
+  font-size: 0.88rem;
+}
+.registration-button {
+  width: 100%;
+  margin-top: 1rem;
+  text-align: center;
+}
+.registration-panel {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #34364f;
+}
+.registration-panel label {
+  font-weight: 600;
+}
+.registration-panel input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #646783;
+  border-radius: 0.45rem;
+  background: #111224;
+  color: var(--text);
+  font: inherit;
+}
+.registration-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.field-error,
+.error {
+  color: #ff9a9a;
+}
+.field-error {
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+}
+.notice {
+  padding: 1.25rem;
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+.success {
+  border: 1px solid #36745e;
+  color: #9af0cf;
+}
+.my-team-card {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #34364f;
+}
+.my-team-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.my-team-heading h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.eyebrow {
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.add-member-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.team-member-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.team-member-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.45rem;
+  background: #111224;
+}
+.team-member-list span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.card-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.card-link:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 5px;
+  border-radius: 0.45rem;
+}
+
+.tournament-card:hover {
+  border-color: var(--accent);
+}

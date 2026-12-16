@@ -33,15 +33,14 @@ export class Login {
       return;
     }
     this.authService.login(this.form.getRawValue()).subscribe({
-    next: ({ token }) => {
-      this.authService.saveToken(token);
-      this.router.navigate(['/tournament']);
-    },
-    error: (err) => {
-      this.serverError = err.status === 401
-        ? 'Email ou mot de passe incorrect.'
-        : 'Une erreur est survenue.';
-    },
-  });
+      next: ({ token }) => {
+        this.authService.saveToken(token);
+        this.router.navigate(['/tournament']);
+      },
+      error: (err) => {
+        this.serverError =
+          err.status === 401 ? 'Email ou mot de passe incorrect.' : 'Une erreur est survenue.';
+      },
+    });
   }
 }

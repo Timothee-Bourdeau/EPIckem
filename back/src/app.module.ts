@@ -20,7 +20,7 @@ import { TeamMembersModule } from './team-members/team-members.module.js';
     UsersModule,
     TournamentsModule,
     TeamsModule,
-    TeamMembersModule
+    TeamMembersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

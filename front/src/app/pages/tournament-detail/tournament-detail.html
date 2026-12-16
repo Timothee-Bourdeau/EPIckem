@@ -1,0 +1,44 @@
+<main id="contenu" tabindex="-1">
+  <a class="back-link" routerLink="/tournament">← Tous les tournois</a>
+
+  @if (loading()) {
+    <p class="notice" role="status">Chargement du tournoi…</p>
+  } @else if (error(); as message) {
+    <p class="notice error" role="alert">{{ message }}</p>
+  } @else if (tournament(); as tournament) {
+    <article class="detail-card">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">{{ tournament.game.name }}</p>
+          <h1>{{ tournament.name }}</h1>
+        </div>
+        <span class="status" [class]="'status status-' + tournament.status.toLowerCase()">
+          {{ tournament.status }}
+        </span>
+      </div>
+
+      @if (tournament.description) {
+        <p class="description">{{ tournament.description }}</p>
+      }
+
+      <dl class="details">
+        <div>
+          <dt>Format</dt>
+          <dd>{{ tournament.mode === 'TEAM' ? 'Équipe' : 'Solo' }}</dd>
+        </div>
+        <div>
+          <dt>Début</dt>
+          <dd>{{ tournament.startsAt ?? 'À confirmer' }}</dd>
+        </div>
+        <div>
+          <dt>Lieu</dt>
+          <dd>{{ tournament.location ?? 'Non renseigné' }}</dd>
+        </div>
+        <div>
+          <dt>Organisateur</dt>
+          <dd>{{ tournament.createdBy.username }}</dd>
+        </div>
+      </dl>
+    </article>
+  }
+</main>

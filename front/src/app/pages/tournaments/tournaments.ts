@@ -3,21 +3,11 @@ import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { AuthService } from '../../services/auth';
 import { Team, TeamsService } from '../../services/teams';
-import {
-  Tournament,
-  TournamentStatus,
-  TournamentsService,
-} from '../../services/tournaments';
+import { Tournament, TournamentStatus, TournamentsService } from '../../services/tournaments';
 import { CreateTournamentForm } from './create-tournament/create-tournament';
 import { TournamentCard } from './tournament-card/tournament-card';
 
-const STATUSES: TournamentStatus[] = [
-  'DRAFT',
-  'OPEN',
-  'IN_PROGRESS',
-  'COMPLETED',
-  'CANCELLED',
-];
+const STATUSES: TournamentStatus[] = ['DRAFT', 'OPEN', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED'];
 
 @Component({
   selector: 'app-tournaments',
@@ -120,9 +110,7 @@ export class Tournaments implements OnInit {
     }
 
     forkJoin(
-      tournaments.map((tournament) =>
-        this.teamsApi.getMyTeam(tournament.id, token),
-      ),
+      tournaments.map((tournament) => this.teamsApi.getMyTeam(tournament.id, token)),
     ).subscribe({
       next: (teams) => {
         const next: Record<string, Team> = {};

@@ -95,11 +95,7 @@ export class TournamentCard {
 
     this.registering.set(true);
     this.error.set(null);
-    this.teamsApi.create(
-      this.tournament().id,
-      this.teamName.value.trim(),
-      token,
-    ).subscribe({
+    this.teamsApi.create(this.tournament().id, this.teamName.value.trim(), token).subscribe({
       next: () => {
         this.registering.set(false);
         this.cancelRegistration();
@@ -109,10 +105,10 @@ export class TournamentCard {
       error: (result: { status?: number; error?: { message?: string } }) => {
         this.registering.set(false);
         this.error.set(
-          result.error?.message
-          ?? (result.status === 401
-            ? 'Votre session a expiré. Reconnectez-vous.'
-            : 'Impossible de créer votre équipe pour ce tournoi.'),
+          result.error?.message ??
+            (result.status === 401
+              ? 'Votre session a expiré. Reconnectez-vous.'
+              : 'Impossible de créer votre équipe pour ce tournoi.'),
         );
       },
     });

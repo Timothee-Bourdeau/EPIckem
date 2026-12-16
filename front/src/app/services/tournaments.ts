@@ -58,4 +58,8 @@ export class TournamentsService {
       headers: new HttpHeaders({ Authorization: `Bearer ${token}` }),
     });
   }
+
+  getOne(id: string) {
+    return this.http.get<Tournament>(`${this.baseUrl}/${id}`);
+  }
 }

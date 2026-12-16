@@ -8,11 +8,10 @@ import { CreateTeamDto } from './dto/create-team.dto.js';
 import { UpdateTeamDto } from './dto/update-team.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
-
 @Injectable()
 export class TeamsService {
   constructor(private readonly prisma: PrismaService) {}
-  
+
   async create(dto: CreateTeamDto, creatorId: string) {
     const tournament = await this.prisma.tournament.findUnique({
       where: { id: dto.tournamentId },
@@ -24,7 +23,9 @@ export class TeamsService {
     }
 
     if (tournament.status !== 'OPEN') {
-      throw new BadRequestException('Registrations are not open for this tournament');
+      throw new BadRequestException(
+        'Registrations are not open for this tournament',
+      );
     }
 
     if (tournament.mode !== 'TEAM') {
@@ -51,7 +52,9 @@ export class TeamsService {
     });
 
     if (existingTeam) {
-      throw new BadRequestException('You are already registered for this tournament');
+      throw new BadRequestException(
+        'You are already registered for this tournament',
+      );
     }
 
     const nameExists = await this.prisma.team.findFirst({
@@ -60,7 +63,9 @@ export class TeamsService {
     });
 
     if (nameExists) {
-      throw new BadRequestException('A team with this name already exists in the tournament');
+      throw new BadRequestException(
+        'A team with this name already exists in the tournament',
+      );
     }
 
     return this.prisma.team.create({
@@ -130,7 +135,9 @@ export class TeamsService {
       });
 
       if (nameExists) {
-        throw new BadRequestException('A team with this name already exists in the tournament');
+        throw new BadRequestException(
+          'A team with this name already exists in the tournament',
+        );
       }
     }
 

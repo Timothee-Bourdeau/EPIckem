@@ -39,10 +39,7 @@ export class TeamsController {
   }
 
   @Patch(':id')
-  update(
-    @Param('id', ParseUUIDPipe) id: string,
-    @Body() dto: UpdateTeamDto,
-  ) {
+  update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateTeamDto) {
     return this.teamsService.update(id, dto);
   }
 
@@ -57,6 +54,9 @@ export class TeamsController {
     @Param('tournamentId', ParseUUIDPipe) tournamentId: string,
     @Req() req: Request & { user: { userId: string } },
   ) {
-    return this.teamsService.findForUserInTournament(tournamentId, req.user.userId);
+    return this.teamsService.findForUserInTournament(
+      tournamentId,
+      req.user.userId,
+    );
   }
 }

@@ -9,9 +9,7 @@
   </section>
 
   @if (!auth.isLoggedIn()) {
-    <p class="notice error" role="alert">
-      Connectez-vous pour consulter vos invitations.
-    </p>
+    <p class="notice error" role="alert">Connectez-vous pour consulter vos invitations.</p>
   } @else {
     @if (success(); as message) {
       <p class="notice success" role="status">{{ message }}</p>

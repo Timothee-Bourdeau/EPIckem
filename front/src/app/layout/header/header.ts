@@ -8,7 +8,6 @@ import { AuthService } from '../../services/auth';
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
-
 export class Header {
   protected readonly auth = inject(AuthService);
 }

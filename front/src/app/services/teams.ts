@@ -78,9 +78,8 @@ export class TeamsService {
   }
 
   declineInvitation(invitationId: string, token: string) {
-    return this.http.delete(
-      `${environment.apiBaseUrl}/team-members/${invitationId}/decline`,
-      { headers: new HttpHeaders({ Authorization: `Bearer ${token}` }) },
-    );
+    return this.http.delete(`${environment.apiBaseUrl}/team-members/${invitationId}/decline`, {
+      headers: new HttpHeaders({ Authorization: `Bearer ${token}` }),
+    });
   }
 }
