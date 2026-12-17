@@ -171,6 +171,63 @@ h2 {
   color: #ff9a9a;
 }
 
+.score {
+  min-width: 1.5rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: center;
+}
+
+.score-editor {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #34364f;
+}
+
+.score-editor label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.score-editor input {
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid #646783;
+  border-radius: 0.35rem;
+  background: #111224;
+  color: var(--text);
+  font: inherit;
+}
+
+.score-editor .btn {
+  min-height: 2.25rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.score-editor .btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.score-saved {
+  color: #9af0cf;
+  font-size: 0.8rem;
+}
+
+.score-error {
+  color: #ff9a9a;
+  font-size: 0.8rem;
+}
+
 @media (max-width: 42rem) {
   .page-heading {
     align-items: flex-start;

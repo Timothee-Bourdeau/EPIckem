@@ -1,12 +1,18 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin, switchMap } from 'rxjs';
+import { AuthService } from '../../services/auth';
 import { Match, Stage, Tournament, TournamentsService } from '../../services/tournaments';
 
 interface BracketRound {
   number: number;
   label: string;
   matches: Match[];
+}
+
+interface MatchScoreDraft {
+  team1: string;
+  team2: string;
 }
 
 @Component({
@@ -19,11 +25,16 @@ export class TournamentBracket {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(TournamentsService);
   private readonly tournamentId = this.route.snapshot.paramMap.get('id');
+  protected readonly auth = inject(AuthService);
 
   readonly tournament = signal<Tournament | null>(null);
   readonly stage = signal<Stage | null>(null);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
+  readonly scoreDrafts = signal<Record<string, MatchScoreDraft>>({});
+  readonly savingMatchId = signal<string | null>(null);
+  readonly scoreError = signal<string | null>(null);
+  readonly scoreSavedId = signal<string | null>(null);
   readonly rounds = computed<BracketRound[]>(() => {
     const matches = this.stage()?.matches ?? [];
     const roundNumbers = [...new Set(matches.map((match) => match.roundNumber))].sort(
@@ -66,6 +77,17 @@ export class TournamentBracket {
         next: ({ tournament, stage, matches }) => {
           this.tournament.set(tournament);
           this.stage.set(stage ? { ...stage, matches } : null);
+          this.scoreDrafts.set(
+            Object.fromEntries(
+              matches.map((match) => [
+                match.id,
+                {
+                  team1: match.scoreTeam1?.toString() ?? '',
+                  team2: match.scoreTeam2?.toString() ?? '',
+                },
+              ]),
+            ),
+          );
           this.loading.set(false);
         },
         error: () => {
@@ -85,5 +107,76 @@ export class TournamentBracket {
 
   isBye(match: Match): boolean {
     return match.status === 'COMPLETED' && (!match.team1 || !match.team2);
+  }
+
+  canEditScores(tournament: Tournament): boolean {
+    return (
+      tournament.status === 'IN_PROGRESS' &&
+      this.auth.currentUser()?.userId === tournament.createdBy.id
+    );
+  }
+
+  scoreDraft(matchId: string): MatchScoreDraft {
+    return this.scoreDrafts()[matchId] ?? { team1: '', team2: '' };
+  }
+
+  setScore(matchId: string, team: 'team1' | 'team2', value: string): void {
+    this.scoreDrafts.update((drafts) => ({
+      ...drafts,
+      [matchId]: { ...this.scoreDraft(matchId), [team]: value },
+    }));
+    this.scoreError.set(null);
+    this.scoreSavedId.set(null);
+  }
+
+  saveScore(match: Match): void {
+    const token = this.auth.token();
+    const draft = this.scoreDraft(match.id);
+    const scoreTeam1 = Number(draft.team1);
+    const scoreTeam2 = Number(draft.team2);
+
+    if (!token) {
+      this.scoreError.set('Connectez-vous pour enregistrer le score.');
+      return;
+    }
+    if (!match.team1 || !match.team2) {
+      this.scoreError.set('Les deux équipes doivent être définies avant la saisie du score.');
+      return;
+    }
+    if (
+      draft.team1.trim() === '' ||
+      draft.team2.trim() === '' ||
+      !Number.isInteger(scoreTeam1) ||
+      !Number.isInteger(scoreTeam2) ||
+      scoreTeam1 < 0 ||
+      scoreTeam2 < 0
+    ) {
+      this.scoreError.set('Saisissez deux scores entiers positifs ou nuls.');
+      return;
+    }
+
+    this.savingMatchId.set(match.id);
+    this.scoreError.set(null);
+    this.scoreSavedId.set(null);
+    this.api.updateMatch(match.id, { scoreTeam1, scoreTeam2 }, token).subscribe({
+      next: (updatedMatch) => {
+        this.stage.update((stage) =>
+          stage
+            ? {
+                ...stage,
+                matches: stage.matches.map((item) =>
+                  item.id === updatedMatch.id ? updatedMatch : item,
+                ),
+              }
+            : stage,
+        );
+        this.savingMatchId.set(null);
+        this.scoreSavedId.set(match.id);
+      },
+      error: (result: { error?: { message?: string } }) => {
+        this.savingMatchId.set(null);
+        this.scoreError.set(result.error?.message ?? 'Impossible d’enregistrer le score.');
+      },
+    });
   }
 }

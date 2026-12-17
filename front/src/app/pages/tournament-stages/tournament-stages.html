@@ -33,18 +33,62 @@
                   }
                   <div class="entrant" [class.winner]="match.winnerTeamId === match.team1?.id">
                     <span>{{ match.team1?.name ?? 'À déterminer' }}</span>
+                    @if (match.scoreTeam1 !== null && match.scoreTeam1 !== undefined) {
+                      <span class="score">{{ match.scoreTeam1 }}</span>
+                    }
                     @if (match.winnerTeamId === match.team1?.id && match.team1) {
                       <span class="result-label">Qualifié</span>
                     }
                   </div>
                   <div class="entrant" [class.winner]="match.winnerTeamId === match.team2?.id">
                     <span>{{ match.team2?.name ?? 'À déterminer' }}</span>
+                    @if (match.scoreTeam2 !== null && match.scoreTeam2 !== undefined) {
+                      <span class="score">{{ match.scoreTeam2 }}</span>
+                    }
                     @if (match.winnerTeamId === match.team2?.id && match.team2) {
                       <span class="result-label">Qualifié</span>
                     }
                   </div>
                   @if (match.status !== 'COMPLETED' && match.team1 && match.team2) {
                     <span class="match-status">À jouer</span>
+                  }
+                  @if (canEditScores(tournament) && match.team1 && match.team2) {
+                    <div class="score-editor">
+                      <label>
+                        Score {{ match.team1.name }}
+                        <input
+                          type="number"
+                          min="0"
+                          step="1"
+                          [value]="scoreDraft(match.id).team1"
+                          (input)="setScore(match.id, 'team1', $any($event.target).value)"
+                        />
+                      </label>
+                      <label>
+                        Score {{ match.team2.name }}
+                        <input
+                          type="number"
+                          min="0"
+                          step="1"
+                          [value]="scoreDraft(match.id).team2"
+                          (input)="setScore(match.id, 'team2', $any($event.target).value)"
+                        />
+                      </label>
+                      <button
+                        class="btn btn-primary"
+                        type="button"
+                        [disabled]="savingMatchId() === match.id"
+                        (click)="saveScore(match)"
+                      >
+                        {{ savingMatchId() === match.id ? 'Enregistrement…' : 'Enregistrer le score' }}
+                      </button>
+                      @if (scoreSavedId() === match.id) {
+                        <span class="score-saved" role="status">Score enregistré</span>
+                      }
+                      @if (scoreError(); as message) {
+                        <span class="score-error" role="alert">{{ message }}</span>
+                      }
+                    </div>
                   }
                 </li>
               }

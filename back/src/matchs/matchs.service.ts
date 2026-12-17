@@ -90,6 +90,13 @@ export class MatchsService {
       ? current.winnerTeamId
       : dto.winnerTeamId;
 
+    if (
+      (dto.scoreTeam1 !== undefined || dto.scoreTeam2 !== undefined) &&
+      (!team1Id || !team2Id)
+    ) {
+      throw new BadRequestException('Both teams must be assigned before entering a score');
+    }
+
     await this.validateTeams([team1Id, team2Id], current.stage.tournamentId);
     this.validateDifferentTeams(team1Id, team2Id);
     this.validateWinner(winnerTeamId, team1Id, team2Id);
