@@ -57,7 +57,8 @@
           team.tournament?.mode !== 'SOLO' &&
           (team.tournament?.maxTeamSize === null ||
             (team.tournament?.maxTeamSize !== undefined &&
-              (team.teamMembers?.length ?? 0) < team.tournament.maxTeamSize))
+              (team.teamMembers?.length ?? 0) < team.tournament.maxTeamSize)) &&
+                team.tournament?.status === "OPEN"
         ) {
           <button
             class="add-member-button"

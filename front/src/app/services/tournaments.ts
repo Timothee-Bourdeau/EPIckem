@@ -48,6 +48,8 @@ export interface Match {
   team2Id: string | null;
   winnerTeamId: string | null;
   status: 'SCHEDULED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
+  scoreTeam1: number | null;
+  scoreTeam2: number | null;
   team1: { id: string; name: string } | null;
   team2: { id: string; name: string } | null;
   winnerTeam: { id: string; name: string } | null;
@@ -107,6 +109,16 @@ export class TournamentsService {
   getMatches(stageId: string) {
     return this.http.get<Match[]>(`${environment.apiBaseUrl}/matches`, {
       params: { stageId },
+    });
+  }
+
+  updateMatch(
+    matchId: string,
+    scores: { scoreTeam1: number; scoreTeam2: number },
+    token: string,
+  ) {
+    return this.http.patch<Match>(`${environment.apiBaseUrl}/matches/${matchId}`, scores, {
+      headers: new HttpHeaders({ Authorization: `Bearer ${token}` }),
     });
   }
 }

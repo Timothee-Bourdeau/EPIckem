@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment.js';
+import { TournamentStatus } from './tournaments.js';
 
 export interface TeamMember {
   id: string;
@@ -22,6 +23,7 @@ export interface Team {
     name: string;
     mode: 'SOLO' | 'TEAM';
     maxTeamSize: number | null;
+    status: TournamentStatus;
   };
 }
 
