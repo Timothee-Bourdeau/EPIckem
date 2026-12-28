@@ -86,7 +86,7 @@ export class MatchsService {
 
     const team1Id = dto.team1Id === undefined ? current.team1Id : dto.team1Id;
     const team2Id = dto.team2Id === undefined ? current.team2Id : dto.team2Id;
-    const winnerTeamId = dto.winnerTeamId === undefined
+    let winnerTeamId = dto.winnerTeamId === undefined
       ? current.winnerTeamId
       : dto.winnerTeamId;
 
@@ -95,6 +95,14 @@ export class MatchsService {
       (!team1Id || !team2Id)
     ) {
       throw new BadRequestException('Both teams must be assigned before entering a score');
+    }
+
+    if (dto.scoreTeam1 !== undefined && dto.scoreTeam2 !== undefined && winnerTeamId !== undefined) {
+      if (dto.scoreTeam1 > dto.scoreTeam2) {
+        winnerTeamId = team1Id;
+      } else {
+        winnerTeamId = team2Id;
+      }
     }
 
     await this.validateTeams([team1Id, team2Id], current.stage.tournamentId);
@@ -107,7 +115,7 @@ export class MatchsService {
         stageGroupId: dto.stageGroupId,
         team1Id: dto.team1Id,
         team2Id: dto.team2Id,
-        winnerTeamId: dto.winnerTeamId,
+        winnerTeamId: winnerTeamId,
         scoreTeam1: dto.scoreTeam1,
         scoreTeam2: dto.scoreTeam2,
         bestOf: dto.bestOf,

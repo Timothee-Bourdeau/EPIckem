@@ -16,7 +16,7 @@ export class TeamsService {
     return this.prisma.$transaction(async (tx) => {
       const tournament = await tx.tournament.findUnique({
         where: { id: dto.tournamentId },
-        select: { id: true, status: true },
+        select: { id: true, name: true, mode: true, maxTeamSize: true, status: true },
       });
 
       if (!tournament) {
@@ -92,6 +92,15 @@ export class TeamsService {
         },
         include: {
           teamMembers: true,
+          tournament: {
+            select: {
+              id: true,
+              name: true,
+              mode: true,
+              maxTeamSize: true,
+              status: true,
+            }, 
+          },
         },
       });
     });
@@ -175,7 +184,7 @@ export class TeamsService {
           orderBy: { id: 'asc' },
         },
         tournament: {
-          select: { id: true, name: true, mode: true, maxTeamSize: true },
+          select: { id: true, name: true, mode: true, maxTeamSize: true, status: true},
         },
       },
     });
